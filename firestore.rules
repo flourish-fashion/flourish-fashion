@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // CHANGE THIS to the same email you put in firebase-config.js
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email in ['owner@yourdomain.com'];
+    }
+
+    // Everyone can see products, photos and site settings. Only the admin can change them.
+    match /products/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /images/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /site/{id}     { allow read: if true; allow write: if isAdmin(); }
+
+    // Anyone can post a review (with sensible limits). Only the admin can remove one.
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.rating is int
+                    && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+                    && request.resource.data.text.size() <= 500
+                    && request.resource.data.name.size() <= 40;
+      allow update, delete: if isAdmin();
+    }
+
+    // Orders: anyone can place one; only the admin (or the signed-in customer who placed it) can read.
+    match /orders/{id} {
+      allow create: if request.resource.data.status == 0;
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // Order tracking: customers can look up one order by its number; they need their email/phone to see it.
+    match /tracks/{id} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if request.resource.data.status == 0;
+      allow update, delete: if isAdmin();
+    }
+
+    // Custom order requests and newsletter sign-ups: anyone can send, only the admin can read.
+    match /customs/{id} { allow create: if true; allow read, update, delete: if isAdmin(); }
+    match /subs/{id}    { allow create: if true; allow read, delete: if isAdmin(); }
+
+    // A customer's own saved details.
+    match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+  }
+}

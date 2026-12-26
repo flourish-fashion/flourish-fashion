@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0B12">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flourish Fashion | Handmade Wool &amp; Crochet</title>
+<meta name="description" content="Handmade wool and crochet clothing, bags and accessories by Flourish Fashion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<div class="gate" id="gate"><div class="gate-card" style="grid-column:1/-1;margin:auto"><h1>Loading…</h1><p>If this message stays on screen, the file script.js did not load. Make sure index.html, index.css and script.js are in the same folder, then refresh with Ctrl+Shift+R.</p></div></div>
+<header class="bar">
+  <a href="#home" class="logo" aria-label="Flourish Fashion home"><img src="logo-dark.png" alt="Flourish Fashion: flourish in every look, handmade with love" height="60"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#custom">Custom orders</a>
+    <a href="#track">Track order</a><a href="#info">Help</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="cartbtn acct" id="dashBtn" href="#admin" hidden>Dashboard</a>
+  <button class="cartbtn acct" id="acctBtn">Sign in</button>
+  <button class="cartbtn" id="logoutBtn" data-act="signout" hidden>Log out</button>
+  <button class="cartbtn" id="cartBtn">Cart <b id="cartCount">0</b></button>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <img class="hero-bg" src="images/hero.jpg" alt="Five women wearing handmade cream crochet dresses">
+    <div class="hero-shade"></div>
+    <div class="hero-text">
+      <h1>Crochet dresses made by hand, for you.</h1>
+      <p>Flourish Fashion makes crochet dresses, cardigans, sweaters and bags stitch by stitch, in your size and your colours.</p>
+      <a class="btn" href="#shop">Shop now</a> <a class="btn ghost" href="#custom">Order a custom piece</a>
+    </div>
+  </div>
+  <div class="values"><div><span>Handmade in small batches</span><span>Custom sizes and colours</span><span>Secure bank payments</span><span>Easy 7-day exchanges</span></div></div>
+  <div class="wrap">
+    <h2>Shop by category</h2><div class="cats" id="homeCats"></div>
+    <h2>New arrivals</h2><div class="grid" id="newGrid"></div>
+    <h2>Best sellers</h2><div class="grid" id="bestGrid"></div>
+    <div class="knit">
+      <div class="knit-txt"><h2>Made stitch by stitch</h2><p>Every Flourish piece starts as a ball of yarn and a pair of hands. Watch how a cardigan grows, one row at a time, then tell us what you would like us to make for you.</p><a class="btn ghost" href="#custom">Start a custom piece</a></div>
+      <div class="knitvid"><video id="knitVideo" controls muted loop playsinline preload="metadata" hidden><source src="knitting.mp4" type="video/mp4"></video>
+        <img id="knitArt" src="images/studio.jpg" alt="A maker crocheting a floral vest in her yarn studio" loading="lazy"></div>
+    </div>
+    <div class="offer" id="offers"></div>
+    <h2>What customers say</h2><div class="reviews" id="homeReviews"></div>
+    <form class="news" id="newsForm">
+      <div><h2>Join the Flourish list</h2><p>New pieces and special offers, straight to your inbox.</p></div>
+      <input type="email" id="newsEmail" placeholder="Your email address" required aria-label="Email"><button class="btn">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="v-shop"><div class="wrap">
+  <h1>Shop</h1>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search products" aria-label="Search">
+    <select id="fCat" aria-label="Category"></select>
+    <select id="fSize" aria-label="Size"></select>
+    <select id="fColor" aria-label="Colour"></select>
+    <select id="fPrice" aria-label="Price">
+      <option value="0">Any price</option><option value="20000">Under ₦20,000</option><option value="40000">Under ₦40,000</option><option value="70000">Under ₦70,000</option>
+    </select>
+  </div>
+  <p id="count" class="muted"></p><div class="grid" id="shopGrid"></div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about"><div class="wrap narrow">
+  <h1>Our story</h1>
+  <img class="wide" src="images/studio.jpg" alt="Crocheting in the Flourish studio" style="aspect-ratio:4/3">
+  <p>Flourish Fashion began with one ball of yarn and a stubborn love of making things by hand. What started as gifts for friends became a small studio where every cardigan, crochet dress and bag is knitted or crocheted slowly, with care.</p>
+  <p>We sell wool tops, crochet dresses, cardigans, sweaters, crochet bags, accessories and fully custom-made outfits. Nothing is mass produced. Each piece has small differences that prove a person made it.</p>
+  <p>We pick soft, durable yarns, design our own stitch patterns and finish every item by hand. If you can imagine it, we can usually make it, so tell us your idea through our <a href="#custom">custom orders</a>.</p>
+  <img class="wide" src="images/hero.jpg" alt="Flourish crochet dresses worn by five women">
+</div></section>
+
+<!-- CUSTOM -->
+<section class="view" id="v-custom"><div class="wrap narrow">
+  <h1>Custom orders</h1><p>Tell us what you would like and we will reply with a price and timeline, usually within 24 hours.</p>
+  <form class="form" id="customForm">
+    <label>Full name<input name="name" required></label>
+    <label>Phone / WhatsApp<input name="phone" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Item<select name="item"><option>Cardigan</option><option>Sweater</option><option>Crochet dress</option><option>Wool top</option><option>Crochet bag</option><option>Full outfit</option><option>Accessory</option></select></label>
+    <label>Preferred colour<input name="color" required placeholder="e.g. dusty pink with cream trim"></label>
+    <label>Size<select name="size" id="customSize"></select></label>
+    <label class="full">Design details<textarea name="design" rows="4" required placeholder="Describe the design, stitch style, length, occasion, or paste a reference link"></textarea></label>
+    <label>Needed by<input type="date" name="date"></label>
+    <button class="btn full">Send custom request</button>
+  </form>
+</div></section>
+
+<!-- TRACK -->
+<section class="view" id="v-track"><div class="wrap narrow">
+  <h1>Track your order</h1>
+  <form class="form" id="trackForm">
+    <label>Order number<input id="tId" placeholder="FF-1001" required></label>
+    <label>Phone or email used at checkout<input id="tContact" required></label>
+    <button class="btn full">Check status</button>
+  </form>
+  <div id="trackResult"></div>
+</div></section>
+
+<!-- HELP -->
+<section class="view" id="v-info"><div class="wrap narrow">
+  <h1>Help</h1>
+  <h2>Size guide</h2>
+  <p class="muted">Measurements in centimetres, taken over light clothing. Between sizes? Choose the larger one for a relaxed fit.</p>
+  <div class="scroll"><table>
+    <tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hips</th><th>Length (tops)</th></tr>
+    <tr><td>XS</td><td>78–82</td><td>60–64</td><td>84–88</td><td>56</td></tr>
+    <tr><td>S</td><td>83–87</td><td>65–69</td><td>89–93</td><td>58</td></tr>
+    <tr><td>M</td><td>88–94</td><td>70–76</td><td>94–100</td><td>60</td></tr>
+    <tr><td>L</td><td>95–102</td><td>77–84</td><td>101–108</td><td>62</td></tr>
+    <tr><td>XL</td><td>103–110</td><td>85–92</td><td>109–116</td><td>64</td></tr>
+    <tr><td>XXL</td><td>111–120</td><td>93–102</td><td>117–126</td><td>66</td></tr>
+  </table></div>
+  <h2>Returns and exchanges</h2>
+  <ul>
+    <li>Tell us within 7 days of receiving your order if you want to return or exchange it.</li>
+    <li>Items must be unworn, unwashed and in their original packaging with tags.</li>
+    <li>Exchanges for another size or colour are free, subject to stock.</li>
+    <li>Custom-made items cannot be returned unless they arrive faulty or differ from the agreed design.</li>
+    <li>Approved refunds are made to the original payment method within 5 working days.</li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <div id="faq"></div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact"><div class="wrap narrow">
+  <h1>Contact us</h1>
+  <p>We reply fastest on WhatsApp.</p>
+  <ul class="contact" id="contactList"></ul>
+  <p>Opening hours: Monday to Saturday, 9am to 6pm.</p>
+</div></section>
+
+<!-- ACCOUNT -->
+<section class="view" id="v-account"><div class="wrap narrow" id="acctBox"></div></section>
+
+<!-- CHECKOUT -->
+<section class="view" id="v-checkout"><div class="wrap narrow">
+  <h1>Checkout</h1>
+  <div id="coEmpty" class="muted"></div>
+  <form class="form" id="coForm">
+    <div class="full" id="payNote"></div>
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <label>Phone<input name="phone" required autocomplete="tel"></label>
+    <label class="full">Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Order note<input name="note" placeholder="Optional"></label>
+    <fieldset class="full pay"><legend>Payment method</legend>
+      <label><input type="radio" name="pay" value="Bank transfer" checked> Bank transfer</label>
+      <label><input type="radio" name="pay" value="Card (Paystack)"> Card or bank (Paystack)</label>
+      <div class="payinfo" id="payInfo"></div>
+    </fieldset>
+    <div class="full summary" id="coSummary"></div>
+    <button class="btn full">Place order</button>
+  </form>
+  <div id="coDone"></div>
+</div></section>
+
+<!-- ADMIN -->
+<section class="view" id="v-admin"><div class="wrap">
+  <h1>Admin dashboard</h1>
+  <form class="form narrow" id="loginForm"><label class="full">Password<input type="password" id="adminPw" required></label><button class="btn full">Sign in</button></form>
+  <div id="adminBox" hidden>
+    <div class="summary" id="cloudStatus" style="margin-bottom:1rem"></div>
+    <div class="tabs"><button data-t="prod" class="on">Products</button><button data-t="ord">Orders</button><button data-t="cus">Customers</button><button data-t="req">Custom requests</button><a class="btn sm ghost" href="#home">View website</a><a class="btn sm ghost" href="#shop">View shop</a><button id="logout">Sign out</button></div>
+    <div id="adminBody"></div>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Flourish Fashion</b><p>Flourish in every look. Handmade with love.</p></div>
+    <div id="socials"></div>
+    <div><a href="#info">Size guide &amp; returns</a><br><a href="#track">Track order</a><br><a href="#admin">Owner login</a></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Flourish Fashion. All rights reserved.</p>
+</footer>
+
+<aside class="drawer" id="drawer" aria-label="Shopping cart" hidden>
+  <div class="dhead"><h2>Your cart</h2><button id="closeCart" aria-label="Close cart">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="dfoot"><p class="drawernote"><b>Pay by bank transfer, then send your proof of payment and order on WhatsApp.</b></p><div class="tot"><span>Total</span><b id="cartTotal"></b></div><a href="#checkout" class="btn" id="toCheckout">Checkout</a></div>
+</aside>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="firebase-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
